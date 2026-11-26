@@ -1,6 +1,6 @@
 import {create} from 'zustand';
 import {IIngredient} from "@/types/ingredients";
-import {getIngredients} from "@/actions/ingredient";
+import {createIngredient, deleteIngredient, getIngredients} from "@/actions/ingredient";
 
 interface IngredientState {
     ingredients: IIngredient[];
@@ -16,23 +16,23 @@ export const useIngredientStore = create<IngredientState>((set) => ({
     isLoading: false,
     error: null,
     loadIngredients: async () => {
-        set({ isLoading: true, error: null});
+        set({isLoading: true, error: null});
         try {
-            const rezult = await getIngredients();
+            const result = await getIngredients();
 
-            if (rezult.success) {
-                set ({ingredients: rezult.ingredients, isLoading: false});
+            if (result.success) {
+                set({ingredients: result.ingredients, isLoading: false});
             } else {
-                set({ error: rezult.error, isLoading: false });
+                set({error: result.error, isLoading: false});
             }
 
         } catch (error) {
             console.log("error", error);
-            set({ error: "Failed to load ingredients", isLoading: false });
+            set({error: "Failed to load ingredients", isLoading: false});
         }
     },
     addIngredient: async (formData: FormData) => {
-        set({ isLoading: true, error: null });
+        set({isLoading: true, error: null});
 
         try {
             const result = await createIngredient(formData);
@@ -42,11 +42,35 @@ export const useIngredientStore = create<IngredientState>((set) => ({
                     isLoading: false
                 }));
             } else {
-                set({ error: result.error, isLoading: false });
+                set({error: result.error, isLoading: false});
             }
         } catch (error) {
             console.log("error", error);
-            set({ error: "Ошибка при добавлении ингредиента", isLoading: false });
+            set({error: "Ошибка при добавлении ингредиента", isLoading: false});
+        }
+    },
+
+    removeIngredient: async (id: string) => {
+        set({isLoading: true, error: null});
+
+        try {
+
+            const result = await deleteIngredient(id);
+
+            if (result.success) {
+                set((state) => ({
+                    ingredients: state.ingredients.filter(
+                        (ingredient) => ingredient.id !== id
+                    ),
+                    isLoading: false
+                }));
+            } else {
+                set({ error: result.error, isLoading: false });
+            }
+
+        } catch (error) {
+            console.log("error", error);
+            set({ error: "Error deleting ingredient", isLoading: false });
         }
     }
 }));
