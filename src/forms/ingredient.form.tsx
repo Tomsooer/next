@@ -4,6 +4,7 @@ import {createIngredient} from '@/actions/ingredient';
 import {Button, Form, Input, Select, SelectItem} from "@heroui/react";
 import {CATEGORY_OPTIONS, UNIT_OPTIONS} from "@/constants/select-options";
 import {useState, useTransition} from "react";
+import {useIngredientStore} from "@/schema/store/ingredient";
 
 const initialState = {
     name: "",
@@ -18,14 +19,18 @@ const IngredientForm = () => {
     const [formData, setFormData] = useState(initialState);
 
     const [isPending, startTransition] = useTransition();
+    const { addIngredient } = useIngredientStore();
+
 
     const handleSubmit = async (formData: FormData) => {
         console.log("Form submitted:", formData);
-        startTransition(async () => {
-            const result = await createIngredient(formData);
 
-            if (result.error) {
-                setError(result.error);
+        startTransition(async () => {
+            await addIngredient(formData);
+            const storeError =  useIngredientStore.getState().error;
+
+            if (storeError) {
+                setError(storeError);
                 alert("Error creating ingredient")
             } else {
                 setError(null)
@@ -36,7 +41,7 @@ const IngredientForm = () => {
     };
 
     return (
-        <Form className="w-[400px]" action={handleSubmit}>
+        <Form className="w-full" action={handleSubmit}>
             {error && <p className="text-red-500 mb-4">{error}</p>}
 
             <Input

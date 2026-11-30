@@ -46,7 +46,7 @@ export const useIngredientStore = create<IngredientState>((set) => ({
             }
         } catch (error) {
             console.log("error", error);
-            set({error: "Ошибка при добавлении ингредиента", isLoading: false});
+            set({error: "Failed to add ingredient", isLoading: false});
         }
     },
 

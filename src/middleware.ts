@@ -1,0 +1,22 @@
+import {NextRequest, NextResponse} from "next/server";
+import {getToken} from "@auth/core/jwt";
+
+export async function middleware(request: NextRequest) {
+    const {pathname} = request.nextUrl;
+    const token = await getToken({req: request});
+    const protectedRoutes = ["/ingredients"];
+
+    if (protectedRoutes.some((route) => pathname.startsWith(route))) {
+        if (!token) {
+            const url = new URL("/error", request.url);
+            url.searchParams.set("message", "");
+            return NextResponse.redirect(url);
+        }
+    }
+
+    return NextResponse.next();
+}
+
+export const config = {
+    matcher: ["/ingredients"]
+};

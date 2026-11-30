@@ -38,22 +38,23 @@ export default async function RootLayout({
         <Providers>
             <SessionProvider session={session}>
                 <AppLoader>
-                    <Header/>
-                    <Title/>
-                    <main
-                        className={`flex flex-col max-w-[1024px] mx-auto px-[24px] justify-start items-center`}
-                        style={{
-                            height: `calc(100vh - ${layoutConfig.headerHeight} - ${layoutConfig.footerHeight})`
-                        }}
-                    >
-                        {children}
-                    </main>
-                    <footer
-                        className={` w-full flex justify-center items-center py-3`}
-                        style={{height: layoutConfig.footerHeight}}
-                    >
-                        <p>{siteConfig.description}</p>
-                    </footer>
+                    <div className="flex min-h-screen flex-col justify-between">
+                        <div className="flex flex-col">
+                            <Header/>
+                            <Title/>
+                            <main
+                                className={`flex flex-col max-w-[1024px] mx-auto px-[24px] justify-start items-center`}
+                            >
+                                {children}
+                            </main>
+                        </div>
+                        <footer
+                            className={` w-full flex justify-center items-center py-3`}
+                            style={{height: layoutConfig.footerHeight}}
+                        >
+                            <p>{siteConfig.description}</p>
+                        </footer>
+                    </div>
                 </AppLoader>
 
             </SessionProvider>
