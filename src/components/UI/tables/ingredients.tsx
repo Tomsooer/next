@@ -1,7 +1,7 @@
 "use client"
 
-import {useIngredientStore} from "@/schema/store/ingredient";
-import {useAuthStore} from "@/schema/store/auth.store";
+import {useIngredientStore} from "@/store/ingredient";
+import {useAuthStore} from "@/store/auth.store";
 import React from "react";
 import {Button, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow} from "@heroui/react";
 import {CATEGORY_OPTIONS, UNIT_OPTIONS} from "@/constants/select-options";

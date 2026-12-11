@@ -68,7 +68,7 @@ model Ingredient {
   unit         Unit
   pricePerUnit Float?
   description  String?
-  recipes      RecipeIngredient[]
+  recipes      recipeIngredient[]
   createdAt    DateTime           @default(now()) @map("created_at")
   updatedAt    DateTime           @updatedAt @map("updated_at")
 
@@ -97,12 +97,12 @@ model Recipe {
   name        String
   description String
   imageUrl    String?            @map("image_url")
-  ingredients RecipeIngredient[]
+  ingredients recipeIngredient[]
 
   @@map("recipes")
 }
 
-model RecipeIngredient {
+model recipeIngredient {
   id           String     @id @default(uuid())
   recipe       Recipe     @relation(fields: [recipeId], references: [id])
   recipeId     String

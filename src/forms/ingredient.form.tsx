@@ -4,7 +4,7 @@ import {createIngredient} from '@/actions/ingredient';
 import {Button, Form, Input, Select, SelectItem} from "@heroui/react";
 import {CATEGORY_OPTIONS, UNIT_OPTIONS} from "@/constants/select-options";
 import {useState, useTransition} from "react";
-import {useIngredientStore} from "@/schema/store/ingredient";
+import {useIngredientStore} from "@/store/ingredient";
 
 const initialState = {
     name: "",

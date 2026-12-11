@@ -10,7 +10,7 @@ import RegistrationModal from "@/components/UI/modals/registration.modal";
 import {useState} from "react";
 import LoginModal from "@/components/UI/modals/login.modal";
 import {singOutFunc} from "@/actions/sing-out";
-import {useAuthStore} from "@/schema/store/auth.store";
+import {useAuthStore} from "@/store/auth.store";
 import {useSession} from "next-auth/react";
 
 export const Logo = () => {

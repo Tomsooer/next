@@ -1,9 +1,9 @@
 "use client"
 
-import {useAuthStore} from "@/schema/store/auth.store";
+import {useAuthStore} from "@/store/auth.store";
 import {useSession} from "next-auth/react";
 import {useEffect} from "react";
-import {useIngredientStore} from "@/schema/store/ingredient";
+import {useIngredientStore} from "@/store/ingredient";
 
 interface IProps {
     children: React.ReactNode;

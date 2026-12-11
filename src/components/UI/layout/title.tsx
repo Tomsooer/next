@@ -1,6 +1,6 @@
 "use client"
 
-import {useAuthStore} from "@/schema/store/auth.store";
+import {useAuthStore} from "@/store/auth.store";
 import {usePathname} from "next/navigation";
 import {siteConfig} from "@/config/site.config";
 
