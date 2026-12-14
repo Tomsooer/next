@@ -23,20 +23,22 @@ export const useRecipeStore = create<IRecipeState>((set) => ({
     isLoading: false,
     error: null,
     loadRecipes: async () => {
-        set({ isLoading: true, error: null });
-
+        set({isLoading: true, error: null});
         try {
             const result = await getRecipes();
-
             if (result.success) {
-                set ({ recipes: result.recipes, isLoading: false });
-            } else {
-                set ({ error: result.error, isLoading: false });
+                set({recipes: [...state.recipes, result.recipe],
+                    isLoading: false
+                }));
+            return { success: true, recipe: result.recipe };}
+          } else {
+                 set({error: result.error, isLoading: false});
+                return { success: false, error: result };
             }
-
         } catch (error) {
             console.log("error", error);
-            set ({ error: "Failed to load recipes", isLoading: false });
+            set({error: "Failed to load recipes", isLoading: false});
+            return {success: false, error: "Hint when adding a recipe"};
         }
     }
 
